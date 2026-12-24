@@ -49,9 +49,15 @@ background-image:linear-gradient(rgba(201,166,216,.17) 2px,transparent 2px),line
 
 section{padding:96px 0}
 #werk{padding-top:136px}
-.rij{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
-.post{position:relative;overflow:hidden;border:1px solid var(--lijn);border-radius:12px;padding-top:calc(125% + 54px);background:var(--mist)}
-.post iframe{position:absolute;inset:0 0 auto;width:100%;height:calc(100% + 260px);border:0}
+.kopregel{display:flex;align-items:end;justify-content:space-between;gap:20px}
+.pijlen{display:flex;gap:10px}
+.pijlen button{width:52px;height:52px;border-radius:50%;border:2px solid var(--paars);background:#fff;color:var(--paars);cursor:pointer;display:grid;place-items:center;padding:0}
+.pijlen button:hover{background:var(--paars);color:#fff}
+.rij{display:flex;gap:20px;margin-top:40px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:12px}
+.rij::-webkit-scrollbar{display:none}
+.post{position:relative;flex:0 0 440px;aspect-ratio:4/5;overflow:hidden;border-radius:12px;background:var(--mist);scroll-snap-align:start;display:block}
+.post iframe{position:absolute;left:-48px;top:-58px;width:calc(100% + 96px);height:1100px;border:0;pointer-events:none}
+.post span{position:absolute;left:14px;bottom:14px;background:#fff;color:var(--diep);font-weight:600;font-size:15px;padding:6px 14px;border-radius:999px}
 .meer{display:inline-block;margin-top:28px;font-weight:600;color:var(--paars);text-underline-offset:4px}
 
 #diensten{background:var(--mist)}
@@ -85,8 +91,8 @@ nav{display:none}
 .hero .tekst{padding:56px 0 40px}
 .hero img{height:400px}
 section{padding:64px 0}#werk{padding-top:112px}
-.rij{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-20px;padding:0 20px 8px}
-.post{flex:0 0 min(82vw,340px);height:calc(min(82vw,340px)*1.25 + 54px);padding-top:0;scroll-snap-align:center}
+.rij{gap:12px}
+.post{flex-basis:min(82vw,340px)}
 .dienst{grid-template-columns:1fr;gap:40px}.dienst>img{height:360px}
 .zaak{grid-template-columns:1fr;gap:12px}.zaak img{height:300px}
 .contact{grid-template-columns:1fr;gap:56px}
@@ -118,11 +124,12 @@ header .knop{padding:9px 16px;font-size:15px}
 </div></div>
 
 <section id="werk"><div class="wrap">
-<h2>Kapsels uit onze salon</h2>
+<div class="kopregel"><h2>Kapsels uit onze salon</h2>
+<div class="pijlen"><button type="button" id="terug" aria-label="Vorig kapsel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="verder" aria-label="Volgend kapsel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
 <div class="rij" tabindex="0" role="group" aria-label="Voorbeelden van kapsels">
-<div class="post"><iframe loading="lazy" scrolling="no" src="https://www.instagram.com/p/DbbbNayjmYn/embed/" title="Instagram-post van JD Kappers: lang, steil bruin haar met highlights"></iframe></div>
-<div class="post"><iframe loading="lazy" scrolling="no" src="https://www.instagram.com/p/C7EvUyjowNl/embed/" title="Instagram-post van JD Kappers: lang haar dat overloopt naar blond"></iframe></div>
-<div class="post"><iframe loading="lazy" scrolling="no" src="https://www.instagram.com/p/DYVMXWEjPdp/embed/" title="Instagram-post van JD Kappers: lang, steil blond haar"></iframe></div>
+<a class="post" href="https://www.instagram.com/p/DbbbNayjmYn/" aria-label="lang, steil bruin haar met highlights, bekijk op Instagram"><iframe loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true" src="https://www.instagram.com/p/DbbbNayjmYn/embed/" title="lang, steil bruin haar met highlights"></iframe><span>@jdkappers</span></a>
+<a class="post" href="https://www.instagram.com/p/C7EvUyjowNl/" aria-label="lang haar dat overloopt naar blond, bekijk op Instagram"><iframe loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true" src="https://www.instagram.com/p/C7EvUyjowNl/embed/" title="lang haar dat overloopt naar blond"></iframe><span>@jdkappers</span></a>
+<a class="post" href="https://www.instagram.com/p/DYVMXWEjPdp/" aria-label="lang, steil blond haar, bekijk op Instagram"><iframe loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true" src="https://www.instagram.com/p/DYVMXWEjPdp/embed/" title="lang, steil blond haar"></iframe><span>@jdkappers</span></a>
 </div>
 <a class="meer" href="https://www.instagram.com/jdkappers/">Bekijk meer op Instagram</a>
 </div></section>
@@ -174,6 +181,14 @@ header .knop{padding:9px 16px;font-size:15px}
 </div></section>
 </main>
 <div class="bel"><a href="https://afspraak.salonhub.nl/jdkappers/velsen">Online afspraak</a><a href="tel:+31251222479">Bel de salon</a></div>
-<script>document.querySelectorAll('#tijden tr')[(new Date().getDay()+6)%7].classList.add('nu')</script>
+<script>
+const rij=document.querySelector('.rij'),rustig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function schuif(r){
+  const max=rij.scrollWidth-rij.clientWidth,x=rij.scrollLeft,stap=rij.children[1].offsetLeft-rij.children[0].offsetLeft;
+  const naar=r>0?(x>=max-5?0:Math.min(x+stap,max)):(x<=5?max:Math.max(x-stap,0));
+  rij.scrollTo({left:naar,behavior:rustig?'auto':'smooth'});
+}
+verder.onclick=()=>schuif(1);terug.onclick=()=>schuif(-1);
+document.querySelectorAll('#tijden tr')[(new Date().getDay()+6)%7].classList.add('nu')</script>
 </body>
 </html>
