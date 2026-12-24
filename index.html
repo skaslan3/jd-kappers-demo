@@ -5,11 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Demo – JD Kappers</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bricolage-grotesque@5/700.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/600.css">
+<title>JD Kappers | Kapsalon in Velsen-Noord</title>
+<meta name="description" content="JD Kappers, de kapsalon voor het hele gezin in Velsen-Noord. Knippen, kleuren, hairextensions en nagels. Maak online een afspraak of bel 0251 222 479.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:url" content="https://skaslan3.github.io/jd-kappers-demo/">
+<meta property="og:title" content="JD Kappers | Ontwerpvoorstel">
+<meta property="og:description" content="Voorstel voor een nieuwe website voor de kapsalon in Velsen-Noord.">
+<meta property="og:image" content="https://skaslan3.github.io/jd-kappers-demo/images/voorbeeld.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="De salon van JD Kappers met paarse stoelen">
+<meta name="twitter:card" content="summary_large_image">
 <style>
+@font-face{font-family:"Bricolage Grotesque";font-weight:700;font-display:swap;src:url(fonts/bricolage-grotesque-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(fonts/figtree-latin-600-normal.woff2) format("woff2")}
 :root{--paars:#6a2a86;--diep:#35124a;--lila:#c9a6d8;--mist:#f5f1f7;--lijn:#ddd2e3;--inkt:#2a1f30;--tekst:#574a5e;
 --kop:"Bricolage Grotesque",system-ui,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
@@ -57,9 +68,7 @@ section{padding:96px 0}
 .rij.sleept{cursor:grabbing}
 .rij::-webkit-scrollbar{display:none}
 .post{position:relative;flex:0 0 440px;aspect-ratio:4/5;overflow:hidden;border-radius:12px;background:var(--mist);display:block;touch-action:pan-y pinch-zoom;-webkit-user-drag:none}
-/* ligt over de Instagram-foto, zodat die de vinger niet opvangt */
-.post::after{content:"";position:absolute;inset:0;z-index:2;transform:translateZ(0)}
-.post iframe{position:absolute;left:-48px;top:-58px;width:calc(100% + 96px);height:1100px;border:0;pointer-events:none}
+.post img{height:100%}
 .post span{position:absolute;left:14px;bottom:14px;background:#fff;color:var(--diep);font-weight:600;font-size:15px;padding:6px 14px;border-radius:999px;z-index:1}
 .meer{display:inline-block;margin-top:28px;font-weight:600;color:var(--paars);text-underline-offset:4px}
 
@@ -87,9 +96,18 @@ td{text-align:right}
 .contact .knoppen{margin:28px 0}
 address{font-style:normal;font-size:1.1rem}
 address a{text-underline-offset:4px;color:#fff}
+.menuknop{display:none}
+#reviews .wrap{display:grid;grid-template-columns:auto 1fr;gap:28px 64px;align-items:center}
+.cijfer{font:700 clamp(6rem,15vw,11rem)/.8 var(--kop);letter-spacing:-.05em;color:var(--paars)}
+#reviews p{margin:16px 0 26px;font-size:1.15rem}
 .bel{display:none}
 @media(max-width:860px){
-nav{display:none}
+header{position:sticky;top:0;z-index:8;background:#fff}html{scroll-padding-top:76px}
+header .wrap{gap:10px}header .knop{display:none}.merk{margin-right:auto;white-space:nowrap}
+.menuknop{display:block;font:600 15px var(--body);padding:9px 16px;min-height:44px;border-radius:999px;border:2px solid var(--paars);background:#fff;color:var(--paars);cursor:pointer}
+nav{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;gap:0;background:#fff;padding:4px 20px 16px;box-shadow:0 16px 24px rgba(42,31,48,.16)}
+nav.open{display:flex}nav a{padding:15px 0;font-size:1.15rem;border-bottom:1px solid var(--lijn)}nav a:last-child{border:0}
+#reviews .wrap{grid-template-columns:1fr}
 .hero .wrap{grid-template-columns:1fr;gap:0}
 .hero .tekst{padding:56px 0 40px}
 .hero img{height:400px}
@@ -112,8 +130,9 @@ header .knop{padding:9px 16px;font-size:15px}
 <div class="demo">Demo: een ontwerpvoorstel, niet de officiële website van JD Kappers</div>
 <header><div class="wrap">
 <a class="merk" href="#top">JD Kappers</a>
-<nav aria-label="Hoofdmenu"><a href="#werk">Ons werk</a><a href="#diensten">Prijzen</a><a href="#zaak">De salon</a><a href="#contact">Contact</a></nav>
+<nav id="nav" aria-label="Hoofdmenu"><a href="#werk">Ons werk</a><a href="#diensten">Prijzen</a><a href="#reviews">Reviews</a><a href="#zaak">De salon</a><a href="#contact">Contact</a></nav>
 <a class="knop" href="https://afspraak.salonhub.nl/jdkappers/velsen">Afspraak maken</a>
+<button class="menuknop" type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 </div></header>
 <main id="top">
 <div class="hero"><div class="wrap">
@@ -123,16 +142,16 @@ header .knop{padding:9px 16px;font-size:15px}
 <div class="knoppen"><a class="knop wit" href="https://afspraak.salonhub.nl/jdkappers/velsen">Maak online een afspraak</a><a class="knop rand" href="tel:+31251222479">Bel 0251 222 479</a></div>
 <a class="score" href="https://www.google.com/maps/search/JD+Kappers+Wijkerstraatweg+193+Velsen-Noord?hl=nl">4,7 van 5 op Google, uit 55 reviews</a>
 </div>
-<img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7vJcq4BTYVvExKWCNh6cRGrYi-9Eb872YRI_NRe3i0jFwusqgSaekd5JXGmeahKPiTlbRD1W6NP8XV7QBtCvQej5dXtv5IxIEpaiQKXZr_h9vZoKU4mjdctifImacyMslNYwiJiw=w1000-k-no" alt="De salon van JD Kappers met paarse stoelen en spiegels">
+<img src="images/salon.jpg" alt="De salon van JD Kappers met paarse stoelen en spiegels">
 </div></div>
 
 <section id="werk"><div class="wrap">
 <div class="kopregel"><h2>Kapsels uit onze salon</h2>
 <div class="pijlen"><button type="button" id="terug" aria-label="Vorig kapsel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="verder" aria-label="Volgend kapsel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
 <div class="rij" tabindex="0" role="group" aria-label="Voorbeelden van kapsels">
-<a class="post" href="https://www.instagram.com/p/DbbbNayjmYn/" aria-label="lang, steil bruin haar met highlights, bekijk op Instagram"><iframe loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true" src="https://www.instagram.com/p/DbbbNayjmYn/embed/" title="lang, steil bruin haar met highlights"></iframe><span>@jdkappers</span></a>
-<a class="post" href="https://www.instagram.com/p/C7EvUyjowNl/" aria-label="lang haar dat overloopt naar blond, bekijk op Instagram"><iframe loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true" src="https://www.instagram.com/p/C7EvUZ3oTqj/embed/" title="lang haar dat overloopt naar blond"></iframe><span>@jdkappers</span></a>
-<a class="post" href="https://www.instagram.com/p/DYVMXWEjPdp/" aria-label="lang, steil blond haar, bekijk op Instagram"><iframe loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true" src="https://www.instagram.com/p/DYVMXWEjPdp/embed/" title="lang, steil blond haar"></iframe><span>@jdkappers</span></a>
+<a class="post" href="https://www.instagram.com/p/DbbbNayjmYn/" aria-label="Lang, steil bruin haar met highlights, bekijk op Instagram"><img src="images/kapsel-bruin.jpg" alt="Lang, steil bruin haar met highlights" draggable="false"><span>Lang, steil bruin haar met highlights</span></a>
+<a class="post" href="https://www.instagram.com/p/C7EvUyjowNl/" aria-label="Balayage naar blond, bekijk op Instagram"><img src="images/kapsel-balayage.jpg" alt="Balayage naar blond" draggable="false"><span>Balayage naar blond</span></a>
+<a class="post" href="https://www.instagram.com/p/DYVMXWEjPdp/" aria-label="Zachte kleuring, gezond geknipt, bekijk op Instagram"><img src="images/kapsel-blond.jpg" alt="Zachte kleuring, gezond geknipt" draggable="false"><span>Zachte kleuring, gezond geknipt</span></a>
 </div>
 <a class="meer" href="https://www.instagram.com/jdkappers/">Bekijk meer op Instagram</a>
 </div></section>
@@ -147,6 +166,7 @@ header .knop{padding:9px 16px;font-size:15px}
 <div><dt>Heren wassen, knippen en drogen</dt><dd>€ 38,25</dd></div>
 <div><dt>Kinderen knippen t/m 2 jaar</dt><dd>€ 16,50</dd></div>
 </dl>
+<p class="klein">Is uw kind ouder dan 2 jaar? Bel <a href="tel:+31251222479">0251 222 479</a> voor de prijs.</p>
 <p class="klein">Voorbeeld met een deel van de prijslijst. De volledige lijst komt op de echte site.</p>
 <ul class="ook">
 <li><h3>Kleuren, feestkapsels en make-up</h3><p>Bel ons even, dan reserveren we genoeg tijd en bespreken we uw wensen.</p></li>
@@ -154,14 +174,20 @@ header .knop{padding:9px 16px;font-size:15px}
 <li><h3>Nagels met gellak</h3><p>Ook voor gellak kunt u bij ons terecht.</p></li>
 </ul>
 </div>
-<img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb50d3KuhQY0IUD7SifJB5UKegYTOgsyEIWof3PWwo8W69k9pgiDU2RXDg72xDNAhacUSlcBxmo0qjKJ8ZaSdSdI1vtyjYCwqwWxuAZpFeTX4qsWSyRAwJZ48XYQL8Dl97LVGHQJ3w=w1000-k-no" alt="Wand met haarproducten in de salon">
+<img loading="lazy" src="images/producten.jpg" alt="Wand met haarproducten in de salon">
 </div></section>
 
-<section id="zaak"><div class="wrap">
+<section id="reviews"><div class="wrap">
+<div class="cijfer" aria-hidden="true">4,7</div>
+<div><h2>Van 5 op Google</h2><p>Dat is het gemiddelde uit 55 reviews van klanten.</p>
+<a class="knop" href="https://www.google.com/maps/search/JD+Kappers+Wijkerstraatweg+193+Velsen-Noord?hl=nl">Lees de reviews op Google</a></div>
+</div></section>
+
+<section id="zaak" style="padding-top:0"><div class="wrap">
 <h2>Midden in Velsen-Noord</h2>
 <div class="zaak">
-<img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7WXhJ1mWKUhxgrXRmQFDiZfuBawrvov1p_JQ8Vzlrv9x2ttdZyY1IJb7kGFoj9ehXWcz6uIYSg24hzxkE2YMuIaDFzL9opQzyjeMzqwikTahboPlZn07u6oONOT5fsX5div8ND=w1400-k-no" alt="De voorkant van JD Kappers aan de Wijkerstraatweg">
-<img loading="lazy" src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6_9rjEZHZ_SRfqsLTSmk69pCHlczLPAY4rTwUivxtcH228KUgVe-38D98Xgbj2W7wEh-lvnYCXWNDRSetfo2kecI74qwZZwp06U1HNXgr7MAXAtnRzIKCvD2lHMQkedfz33QVW=w1000-k-no" alt="Twee wasbakken met paarse stoelen voor de tegelwand">
+<img loading="lazy" src="images/gevel.jpg" alt="De voorkant van JD Kappers aan de Wijkerstraatweg">
+<img loading="lazy" src="images/wasbakken.jpg" alt="Twee wasbakken met paarse stoelen voor de tegelwand">
 </div>
 </div></section>
 
@@ -178,13 +204,18 @@ header .knop{padding:9px 16px;font-size:15px}
 </table></div>
 <div><h2>Afspraak maken</h2>
 <div class="knoppen"><a class="knop wit" href="https://afspraak.salonhub.nl/jdkappers/velsen">Online afspraak</a><a class="knop rand" href="tel:+31251222479">0251 222 479</a></div>
-<address>Wijkerstraatweg 193<br>1951 EE Velsen-Noord<br><a href="mailto:info@jdkappers.nl">info@jdkappers.nl</a><br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=JD+Kappers+Wijkerstraatweg+193+Velsen-Noord">Route plannen</a></address>
+<address>Wijkerstraatweg 193<br>1951 EE Velsen-Noord<br><a href="mailto:info@jdkappers.eu">info@jdkappers.eu</a><br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=JD+Kappers+Wijkerstraatweg+193+Velsen-Noord">Route plannen</a></address>
 <p class="klein" style="margin-top:28px">Verhinderd? Zeg uw afspraak minimaal 48 uur van tevoren af per e-mail. Daarna kunnen we kosten rekenen.</p>
 </div>
 </div></section>
 </main>
 <div class="bel"><a href="https://afspraak.salonhub.nl/jdkappers/velsen">Online afspraak</a><a href="tel:+31251222479">Bel de salon</a></div>
 <script>
+const menu=document.getElementById('menu'),nav=document.getElementById('nav');
+function zetMenu(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open);menu.textContent=open?'Sluiten':'Menu'}
+menu.onclick=()=>zetMenu(!nav.classList.contains('open'));
+document.addEventListener('click',e=>{if(e.target.closest('#nav a')||!e.target.closest('header'))zetMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')zetMenu(false)});
 const rij=document.querySelector('.rij'),rustig=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const maxX=()=>rij.scrollWidth-rij.clientWidth,stap=()=>rij.children[1].offsetLeft-rij.children[0].offsetLeft;
 function ga(x){rij.scrollTo({left:Math.max(0,Math.min(x,maxX())),behavior:rustig?'auto':'smooth'})}
